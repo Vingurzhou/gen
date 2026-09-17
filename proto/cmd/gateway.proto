@@ -7,7 +7,7 @@ import "google/api/annotations.proto";
 import "google/protobuf/type.proto";
 import "protoc-gen-openapiv2/options/annotations.proto";
 
-option go_package = "cmd/proto/gen/go/pb;pb";
+option go_package = "backend/proto/gen/go/pb;pb";
 option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
   info: {
     title: "接口文档"

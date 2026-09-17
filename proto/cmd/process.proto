@@ -4,7 +4,7 @@ package cmd.prcoess;
 
 import "cmd/types.proto";
 
-option go_package = "cmd/proto/gen/go/pb;pb";
+option go_package = "backend/proto/gen/go/pb;pb";
 
 message Excel2CMDListReq {
   string filePath = 1;

@@ -4,27 +4,7 @@ package cmd.types;
 
 import "google/protobuf/timestamp.proto";
 
-option go_package = "cmd/proto/gen/go/pb;pb";
-
-message Config {
-  message Service {
-    string host = 1;
-    uint32 port = 2;
-  }
-
-  message Redisoptions {
-    string addr = 1;
-    string password = 2;
-    uint32 db = 3;
-  }
-
-  Service gateway = 1;
-  Service process = 2;
-  Service gsio = 3;
-  string dataSource = 4;
-  Redisoptions redisOptions = 5;
-  string fileDir = 6;
-}
+option go_package = "backend/proto/gen/go/pb;pb";
 
 message Param {
   string inputName = 1;
