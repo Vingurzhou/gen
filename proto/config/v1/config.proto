@@ -16,11 +16,11 @@ message Config {
     string password = 2;
     uint32 db = 3;
   }
-
   Service gateway = 1;
   Service process = 2;
   Service gsio = 3;
   Service pass = 4;
   Redisoptions redis_options = 5;
   string file_dir = 6;
+  Service cfgmngr = 7;
 }

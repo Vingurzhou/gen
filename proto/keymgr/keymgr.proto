@@ -1,9 +1,0 @@
-syntax = "proto3";
-package keymgr;
-
-option go_package = "keymgr/proto/gen/go/pb;pb";
-
-message BaseData {
-  string msg = 1;
-  int64 code = 2;
-}

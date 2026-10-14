@@ -20,6 +20,8 @@ plugins:
     out: /Users/zhouwenzhe/Code/microsate/ground/backend/proto/gen/python
   - remote: buf.build/protocolbuffers/pyi #.pyi 类型提示文件
     out: /Users/zhouwenzhe/Code/microsate/ground/backend/proto/gen/python
+  # - remote: buf.build/bufbuild/es #js 
+  #   out: /Users/zhouwenzhe/Code/microsate/ground/JGCY-Frontend/src/proto/gen/js
 #keymgr################################################################
   # - protoc_builtin: cpp
   #   protoc_path: /Users/zhouwenzhe/Code/microsate/keymgr/build/vcpkg_installed/arm64-osx/tools/protobuf/protoc-33.4.0

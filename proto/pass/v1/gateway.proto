@@ -22,7 +22,7 @@ message StationsOuterData {
 message GetStationsOuterRequest {}
 
 message GetStationsOuterResponse {
-  int64 code = 1;
+  int32 code = 1;
   string msg = 2;
   repeated StationsOuterData data = 3;
 }
@@ -79,6 +79,39 @@ message GetAvailablePasssesData {
   double station_longitude = 26;
   double station_latitude = 27;
 }
+message GetAvailablePassesNewRequest {
+  string satellite_id = 1;
+  string start_time = 2;
+  string end_time = 3;
+  string uplink_mode = 4;
+  repeated int32 antennae_sel = 5;
+}
+
+message GetAvailablePassesNewResponse {
+  int32 code = 1;
+  string msg = 2;
+  repeated Circle circle_list = 3;
+  string latest_tle = 4;
+  string latest_tle_updated_at = 5;
+}
+
+message Circle {
+  int32 circle_num = 1;
+  repeated GetAvailablePasssesData pass_list = 2;
+}
+
+message GetSiteInfoRequest {
+  string sat_code = 1;
+  string user_name = 2;
+}
+
+message GetSiteInfoResponse {
+  int32 code = 1;
+  string msg = 2;
+  int32 operation_mode = 3;
+  string uplink_mode = 4;
+  repeated int32 antennae_sel = 5;
+}
 
 //
 service GatewayService {
@@ -92,7 +125,14 @@ service GatewayService {
       body: "*"
     };
   }
-  // getSiteInfo
-  // getAvailablePassesNew
+  rpc GetAvailablePassesNew(GetAvailablePassesNewRequest) returns (GetAvailablePassesNewResponse) {
+    option (google.api.http) = {
+      post: "/task/getAvailablePassesNew"
+      body: "*"
+    };
+  }
+  rpc GetSiteInfo(GetSiteInfoRequest) returns (GetSiteInfoResponse) {
+    option (google.api.http) = {get: "/task/getSiteInfo"};
+  }
   // addAvailablePasses
 }
