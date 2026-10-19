@@ -48,102 +48,104 @@ option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
 message Empty {}
 
 message GetCMDListReq {
-  int32 limit = 2;
-  int32 offset = 3;
-  string mark = 4;
-  string packetName = 5;
-  repeated string subSystemList = 6;
+  int32 limit = 2; // 限制数量
+  int32 offset = 3; // 偏移量
+  string mark = 4; // 标记
+  string packetName = 5; // 指令名称(叫包名是历史遗留原因)
+  repeated string subSystemList = 6; // 子系统列表
 }
 
 message GetCMDListResp {
-  repeated cmd.types.CMD cmdList = 1;
-  int64 count = 2;
+  repeated cmd.types.CMD cmdList = 1; // 指令列表
+  int64 count = 2; // 总数
 }
 
 message GetCMDInfoReq {
-  string mark = 2;
+  string mark = 2; // 指令代号
 }
 
 message GetCMDInfoResp {
-  cmd.types.CMD cmd = 1;
+  cmd.types.CMD cmd = 1; // 指令信息
 }
 
 message FillCMDTaskReq {
-  string taskID = 2;
-  repeated cmd.types.Param paramList = 3;
-  string delayTime = 4;
-  string decimalDelayTime = 5;
+  string taskID = 2; // 任务ID
+  repeated cmd.types.Param paramList = 3; // 参数列表
+  string delayTime = 4; // 延迟时间
+  string decimalDelayTime = 5; // 十进制延迟时间
 }
 
 message FillCMDTaskResp {
-  cmd.types.CMD cmd = 1;
-  repeated cmd.types.Param paramList = 2;
+  cmd.types.CMD cmd = 1; // 指令
+  repeated cmd.types.Param paramList = 2; // 参数列表
 }
 
 message CreateCMDTaskReq {
-  repeated string mark_list = 1;
-  string prev_task_id = 2;
-  cmd.types.CMDTask.TaskType task_type = 3;
+  repeated string mark_list = 1; // 指令代号列表
+  string prev_task_id = 2; // 前置任务ID
+  cmd.types.CMDTask.TaskType task_type = 3; // 任务类型
 }
 
 message CreateCMDTaskResp {
-  repeated string task_id_list = 1;
+  repeated string task_id_list = 1; // 任务ID列表
 }
 
 message GetCMDRecordListReq {
-  repeated int32 statusList = 2;
-  int32 offset = 3;
-  int32 limit = 4;
-  repeated string taskIDList = 5;
-  string mark = 7;
-  repeated string timeRange = 8;
-  string packetName = 9;
+  repeated int32 statusList = 2; // 状态列表
+  int32 offset = 3; // 偏移量
+  int32 limit = 4; // 限制数量
+  repeated string taskIDList = 5; // 任务ID列表
+  string mark = 7; // 指令标记
+  repeated string timeRange = 8; // 时间范围
+  string packetName = 9; // 指令名称(叫包名是历史遗留原因)
   repeated string cplanIDList = 10; // cplanid
   repeated string metaIDList = 11; // 元任务id
 }
 
 message GetCMDRecordListResp {
-  repeated cmd.types.CMDRecord recordList = 1;
-  int64 count = 2;
+  repeated cmd.types.CMDRecord recordList = 1; // 指令记录列表
+  int64 count = 2; // 总数
 }
 
 message GetCMDTaskListReq {
-  repeated string taskIDList = 1;
-  int32 offset = 2;
-  int32 limit = 3;
-  repeated int32 typeList = 4;
+  repeated string taskIDList = 1; // 任务ID列表
+  int32 offset = 2; // 偏移量
+  int32 limit = 3; // 限制数量
+  repeated int32 typeList = 4; // 类型列表
 }
 
 message GetCMDTaskListResp {
-  repeated cmd.types.CMDTask taskList = 1;
-  int64 count = 2;
+  repeated cmd.types.CMDTask taskList = 1; // 指令任务列表
+  int64 count = 2; // 总数
 }
 
 message GetCMDTaskInfoReq {
-  string taskID = 1;
+  string taskID = 1; // 任务ID
 }
 
 message GetCMDTaskInfoResp {
-  cmd.types.CMDTask task = 1;
-  FillCMDTaskReq fillReq = 2;
+  cmd.types.CMDTask task = 1; // 指令任务
+  FillCMDTaskReq fillReq = 2; // 填充请求
 }
 
 message DeleteCmdTaskListReq {
-  repeated string taskIDList = 1;
+  repeated string taskIDList = 1; // 任务ID列表
 }
 
 message DeleteCmdTaskListResp {}
 
-message UploadFileReq {}
+message UploadFileReq {
+  // 该消息体在 HTTP 请求中以 multipart/form-data 形式传递文件内容
+}
 
 message UploadFileResp {
-  string path = 1;
+  string path = 1; // 上传文件路径
 }
 
 message GetSatelliteInfoReq {}
 
 message GetSatelliteInfoResp {
-  cmd.types.Satellite satellite = 1;
+  cmd.types.Satellite satellite = 1; // 卫星信息
 }
 
 message ReverseCMDReq {
@@ -151,11 +153,11 @@ message ReverseCMDReq {
 }
 
 message ReverseCMDResp {
-  repeated cmd.types.Param paramList = 1;
+  repeated cmd.types.Param paramList = 1; // 参数列表
 }
 
 message SaveSatelliteReq {
-  cmd.types.Satellite satellite = 1;
+  cmd.types.Satellite satellite = 1; // 卫星信息
 }
 
 message SaveSatelliteResp {}
@@ -163,72 +165,72 @@ message SaveSatelliteResp {}
 message GetDestinationListReq {}
 
 message GetDestinationListResp {
-  repeated cmd.types.Destination destinationList = 1;
+  repeated cmd.types.Destination destinationList = 1; // 通道信息列表
 }
 
 message GetCMDConfInfoReq {}
 
 message GetCMDConfInfoResp {
-  cmd.types.CMDConf cmdConf = 1;
+  cmd.types.CMDConf cmdConf = 1; // 遥控配置信息
 }
 
 message SetCMDConfReq {
-  cmd.types.CMDConf cmdConf = 1;
+  cmd.types.CMDConf cmdConf = 1; // 遥控配置信息
 }
 
 message SetCMDConfResp {}
 
 message SendCMDTakListReq {
-  repeated string taskIDList = 1;
-  cmd.types.CMDConf cmdConf = 2;
+  repeated string taskIDList = 1; // 任务ID列表
+  cmd.types.CMDConf cmdConf = 2; // 遥控配置
 }
 
 message SendCMDTakListResp {}
 
 message MergeCMDTaskReq {
-  string task1ID = 1;
-  string task2ID = 2;
+  string task1ID = 1; // 第一个任务ID
+  string task2ID = 2; // 第二个任务ID
 }
 
 message MergeCMDTaskResp {
-  string taskID = 1;
-  cmd.types.CMD cmd = 2;
-  repeated cmd.types.Param paramList = 3;
+  string taskID = 1; // 合并后的任务ID
+  cmd.types.CMD cmd = 2; // 合并后的指令
+  repeated cmd.types.Param paramList = 3; // 合并后的参数列表
 }
 
 message IssueCplanReq {
-  cmd.types.Cplan cplan = 1;
+  cmd.types.Cplan cplan = 1; // 任务规划
 }
 
 message GetSubSystemListReq {}
 
 message GetSubSystemListResp {
-  repeated string nameList = 1;
+  repeated string nameList = 1; // 子系统名称列表
 }
 
 message ExportTaskListExcelRequest {
-  repeated string task_id_list = 1;
+  repeated string task_id_list = 1; // 任务ID列表
 }
 message ExportTaskListExcelResponse {
-  string file_path = 2;
+  string file_path = 2; // 导出的Excel文件路径
 }
 
 message ImportTaskListExcelRequest {
-  string file_path = 1;
+  string file_path = 1; // Excel文件路径
 }
 message ImportTaskListExcelResponse {}
 
 message ExportFixedTaskListExcelRequest {}
 message ExportFixedTaskListExcelResponse {
-  string file_path = 1;
+  string file_path = 1; // 导出的Excel文件路径
 }
 
 message SetPriorityHigherThanTaskRequest {
-  string task_id = 1;
-  repeated string mark_list = 2;
+  string task_id = 1; // 任务ID
+  repeated string mark_list = 2; // 指令标记列表
 }
 message SetPriorityHigherThanTaskResponse {
-  repeated string task_id_list = 1;
+  repeated string task_id_list = 1; // 优先级调整后的任务ID列表
 }
 
 message GetGSIOStatusRequest {}
@@ -238,43 +240,43 @@ message GetGSIOStatusResponse {
     STATUS_RUNNING = 1;
     STATUS_DEAD = 2;
   }
-  Status status = 1;
+  Status status = 1; // GSIO状态
 }
 
 message GetTeleMetryCMDCountRequest {}
 message GetTeleMetryCMDCountResponse {
-  int64 count = 1;
+  int64 count = 1; // 遥测指令总数
 }
 
 message GetTeleMetryDataRequest {}
 message GetTeleMetryDataResponse {}
 
 message ExportRepeatParamListExcelRequest {
-  string task_id = 1;
-  string front_time_zone = 2;
+  string task_id = 1; // 任务ID
+  string front_time_zone = 2; // 前端时区
 }
 message ExportRepeatParamListExcelResponse {
-  string file_path = 1;
+  string file_path = 1; // 导出的Excel文件路径
 }
 
 message CreateCustomCMDTaskRequest {
-  cmd.types.CMDTask cmd_task = 1;
+  cmd.types.CMDTask cmd_task = 1; // 自定义指令任务
 }
 message CreateCustomCMDTaskResponse {
-  string task_id = 1;
+  string task_id = 1; // 自定义任务ID
 }
 
 message CreateAndFillCMDTaskRequest {
-  string mark = 1;
-  repeated cmd.types.Param param_list = 2;
-  string delay_time = 3;
-  cmd.types.CMDTask.TaskType task_type = 4;
-  string sat_name = 5;
-  string request_id = 6;
+  string mark = 1; // 指令代号
+  repeated cmd.types.Param param_list = 2; // 参数列表
+  string delay_time = 3; // 延迟时间
+  cmd.types.CMDTask.TaskType task_type = 4; // 任务类型
+  string sat_name = 5; // 卫星名称
+  string request_id = 6; // 请求ID
 }
 message CreateAndFillCMDTaskResponse {
-  CreateCMDTaskResp create_resp = 1;
-  FillCMDTaskResp fill_resp = 2;
+  CreateCMDTaskResp create_resp = 1; // 创建任务响应
+  FillCMDTaskResp fill_resp = 2; // 填充任务响应
 }
 
 //
