@@ -4,7 +4,6 @@ package cmd.gateway;
 
 import "cmd/types.proto";
 import "google/api/annotations.proto";
-import "google/protobuf/type.proto";
 import "protoc-gen-openapiv2/options/annotations.proto";
 
 option go_package = "backend/proto/gen/go/pb;pb";
@@ -280,14 +279,14 @@ message CreateAndFillCMDTaskResponse {
 
 //
 service GatewayService {
-  //
+  // 获取指令列表
   rpc GetCMDList(GetCMDListReq) returns (GetCMDListResp) {
     option (google.api.http) = {
       post: "/v1/cmd/getcmdlist"
       body: "*"
     };
   }
-  //
+  // 获取指令信息
   rpc GetCMDInfo(GetCMDInfoReq) returns (GetCMDInfoResp) {
     option (google.api.http) = {
       post: "/v1/cmd/getcmdinfo"
@@ -295,7 +294,7 @@ service GatewayService {
     };
   }
 
-  //
+  // 填充指令
   rpc FillCMDTask(FillCMDTaskReq) returns (FillCMDTaskResp) {
     option (google.api.http) = {
       post: "/v1/cmd/fillcmdtask"
@@ -325,7 +324,7 @@ service GatewayService {
       body: "*"
     };
   }
-  //
+  // 获取指令任务信息
   rpc GetCMDTaskInfo(GetCMDTaskInfoReq) returns (GetCMDTaskInfoResp) {
     option (google.api.http) = {
       post: "/v1/cmd/getcmdtaskinfo"
@@ -333,7 +332,7 @@ service GatewayService {
     };
   }
 
-  //
+  // 删除任务列表
   rpc DeleteCmdTaskList(DeleteCmdTaskListReq) returns (DeleteCmdTaskListResp) {
     option (google.api.http) = {
       post: "/v1/cmd/deletecmdtasklist"
@@ -355,7 +354,7 @@ service GatewayService {
       body: "*"
     };
   }
-  //
+  // 上传文件
   rpc UploadFile(UploadFileReq) returns (UploadFileResp) {
     option (google.api.http) = {
       post: "/v1/file/uploadfile"
@@ -363,7 +362,7 @@ service GatewayService {
     };
   }
 
-  //
+  // 获取卫星信息
   rpc GetSatelliteInfo(GetSatelliteInfoReq) returns (GetSatelliteInfoResp) {
     option (google.api.http) = {
       post: "/v1/satellite/getsatelliteinfo"
@@ -371,28 +370,28 @@ service GatewayService {
     };
   }
 
-  //
+  // 保存卫星信息
   rpc SaveSatellite(SaveSatelliteReq) returns (SaveSatelliteResp) {
     option (google.api.http) = {
       post: "/v1/satellite/savesatellite"
       body: "*"
     };
   }
-  //
+  // 获取通道信息
   rpc GetDestinationList(GetDestinationListReq) returns (GetDestinationListResp) {
     option (google.api.http) = {
       post: "/v1/satellite/getdestinationlist"
       body: "*"
     };
   }
-  //
+  // 获取遥控配置信息
   rpc GetCMDConfInfo(GetCMDConfInfoReq) returns (GetCMDConfInfoResp) {
     option (google.api.http) = {
       post: "/v1/satellite/getcmdconfinfo"
       body: "*"
     };
   }
-  //
+  // 设置遥控配置
   rpc SetCMDConf(SetCMDConfReq) returns (SetCMDConfResp) {
     option (google.api.http) = {
       post: "/v1/satellite/setcmdconf"
@@ -406,14 +405,14 @@ service GatewayService {
       body: "*"
     };
   }
-  //
+  // 合并指令任务
   rpc MergeCMDTask(MergeCMDTaskReq) returns (MergeCMDTaskResp) {
     option (google.api.http) = {
       post: "/v1/mergecmdtask"
       body: "*"
     };
   }
-  //
+  // 获取子系统列表
   rpc GetSubSystemList(GetSubSystemListReq) returns (GetSubSystemListResp) {
     option (google.api.http) = {
       post: "/v1/cmd/getsubsystemlist"
