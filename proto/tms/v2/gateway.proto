@@ -1,0 +1,459 @@
+syntax = "proto3";
+
+package tms.v2;
+
+import "cmd/gateway.proto";
+import "cmd/types.proto";
+import "google/api/annotations.proto";
+
+option go_package = "backend/proto/gen/go/tms/v2;tmsPb";
+
+message TMS {
+  TMSStatus status = 1;
+  cmd.types.CMDTask cmd_task = 2;
+}
+enum TMSStatus {
+  TMS_STATUS_UNSPECIFIED = 0;
+  TMS_STATUS_FILLED = 1; //已装填/已生成/已下发/未上注 1
+  TMS_STATUS_CMD_DELETED = 2; //遥控删除 2
+  TMS_STATUS_SENT = 3; //已发送/已上注 3
+  TMS_STATUS_SAT_DELETED = 4; //星上删除 4
+  TMS_STATUS_SAT_ERASED = 5; //星上擦除 5
+}
+enum TMSType {
+  TMS_TYPE_UNSPECIFIED = 0;
+  TMS_TYPE_CAMERA = 1; //cplan 1
+  TMS_TYPE_DATA_TRANSMISSION = 2; //数传 2
+  TMS_TYPE_ERASE = 3; //擦除 3
+  TMS_TYPE_EPHEMERIS = 4; //星历表 4
+}
+
+//
+message DebrisFileInfo {
+  string import_t = 1;
+  string file_name = 2;
+  string file_path = 3;
+}
+
+message ImportDebrisFileRequest {
+  string file_name = 1;
+  bytes file_content = 2;
+}
+
+message ImportDebrisFileResponse {
+  int32 code = 1;
+  string message = 2;
+  DebrisFileInfo data = 3;
+}
+
+message GetDebrisFileListRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+}
+
+message GetDebrisFileListResponse {
+  int32 code = 1;
+  string message = 2;
+  int64 count = 3;
+  repeated DebrisFileInfo data = 4;
+}
+
+message DeleteDebrisFileRequest {
+  string file = 1;
+  string file_path = 2;
+}
+
+message DeleteDebrisFileResponse {
+  int32 code = 1;
+  string message = 2;
+}
+
+message GetLatestDebrisFileRequest {
+  string sat_name = 1;
+}
+
+message GetLatestDebrisFileResponse {
+  int32 code = 1;
+  string message = 2;
+  DebrisFileInfo data = 3;
+}
+
+//
+message Meta {
+  string mps_cplan_meta_id = 1; //元任务 id
+  repeated cmd.gateway.CreateAndFillCMDTaskRequest create_and_fill_cmd_task_req_list = 2;
+  repeated cmd.types.Param display_param_list = 3; //展示的参数列表
+  string sat_name = 4;
+  string start_time = 5;
+  string end_time = 6;
+  int32 param_id = 7; //指令序列  的任务id
+  TMSStatus tms_status = 8;
+  int32 d331_id = 9; //指令序列内 d331 的任务 id
+  string tms_status_name = 10;
+  string cmd_task_id = 11;
+}
+message Cplan {
+  string mps_cplan_id = 1;
+  repeated Meta meta_list = 2; //元任务列表
+  enum Status {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_RUNNING = 1; //执行中(属于已下发) 1
+    STATUS_EXEUTED = 2; //已执行(属于已下发) 2
+    STATUS_REJECTED = 3; //已拒绝 3
+  }
+  Status status = 3;
+  string issued_at = 4; //下发时间
+  string status_name = 5;
+}
+message GetCplanListRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+  repeated int32 status_list = 3;
+  string sat_name = 4;
+  repeated string cplan_id_list = 5;
+}
+message GetCplanListResponse {
+  int32 code = 1;
+  string message = 2;
+  int64 count = 3;
+  repeated Cplan data = 4;
+}
+
+message IssueCplanRequest {
+  repeated Cplan cplan_list = 1;
+}
+message IssueCplanResponse {
+  int32 code = 1;
+  string message = 2;
+  repeated Cplan data = 3;
+}
+
+message RejectCplanRequest {
+  string mps_cplan_id = 1;
+}
+message RejectCplanResponse {}
+
+message GetOrbitMaintenancePlanRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+}
+message GetOrbitMaintenancePlanResponse {
+  int32 code = 1;
+  string message = 2;
+  int64 count = 3;
+  repeated OrbitMaintenancePlan data = 4;
+}
+
+//
+message EphemerisPlan {
+  enum Type {
+    TYPE_UNSPECIFIED = 0;
+    TYPE_TTC = 1; //测控1
+    TYPE_DT = 2; // 数传2
+  }
+  Type type = 1;
+  TMSStatus tms_status = 2;
+  string tms_status_name = 3;
+  string type_name = 4;
+  string cmd_task_id = 5;
+  string uuid = 6;
+}
+message GetEphemerisPlanListRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+  repeated int32 type_list = 3;
+}
+message GetEphemerisPlanListResponse {
+  int32 code = 1;
+  string message = 2;
+  int64 count = 3;
+  repeated EphemerisPlan data = 4;
+}
+
+message IssueDTEphemerisPlanRequest {
+  string sat_name = 1;
+}
+message IssueDTEphemerisPlanResponse {}
+
+message IssueTTCEphemerisPlanRequest {
+  string sat_name = 1;
+}
+message IssueTTCEphemerisPlanResponse {}
+
+//
+message Dplan {
+  string mps_dplan_id = 1; // id
+  repeated cmd.gateway.CreateAndFillCMDTaskRequest create_and_fill_cmd_task_req_list = 2;
+  string sat_name = 4; //卫星 id
+  string start_time = 5; //任务下传开始时间
+  string end_time = 6; //任务下传结束时间
+  TMSStatus tms_status = 8;
+  string tms_status_name = 10;
+  string ppss_task_id = 11; //弧段 taskid
+  string mps_cplan_meta_id = 12; //关联的元任务 id
+  string cmd_task_id = 13;
+}
+message IssueDplanRequest {
+  repeated Dplan dplan_list = 1;
+}
+message IssueDplanResponse {
+  int32 code = 1;
+  string message = 2;
+  repeated Dplan data = 3;
+}
+
+message GetDplanListRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+  repeated int32 status_list = 3;
+}
+message GetDplanListResponse {
+  int32 code = 1;
+  string message = 2;
+  int64 count = 3;
+  repeated Dplan data = 4;
+}
+
+message RejectDplanRequest {
+  string mps_dplan_id = 1;
+}
+message RejectDplanResponse {}
+
+//
+message Eplan {
+  string mps_eplan_id = 1; // mpsid
+  repeated cmd.gateway.CreateAndFillCMDTaskRequest create_and_fill_cmd_task_req_list = 2;
+  string sat_name = 3; //卫星 id
+  TMSStatus tms_status = 4;
+  string tms_status_name = 5;
+  string cmd_task_id = 6;
+}
+message IssueEplanRequest {
+  repeated Eplan eplan_list = 1;
+}
+message IssueEplanResponse {
+  int32 code = 1;
+  string message = 2;
+  repeated Eplan data = 3;
+}
+
+message GetEplanListRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+  repeated int32 status_list = 3;
+}
+message GetEplanListResponse {
+  int32 code = 1;
+  string message = 2;
+  int64 count = 3;
+  repeated Eplan data = 4;
+}
+
+message RejectEplanRequest {
+  string mps_eplan_id = 1;
+}
+message RejectEplanResponse {}
+
+//
+message CollisionRiskAlarmPlan {
+  string calc_time = 1;
+  string fds_task_id = 2;
+  string risk_time = 3;
+  string target_sat_noard_id = 4;
+  string sat_name = 5;
+  TMSStatus tms_status = 6;
+}
+message IssueCollisionRiskAlarmPlanRequest {
+  string sat_name = 1;
+}
+message IssueCollisionRiskAlarmPlanResponse {
+  int32 code = 1;
+  string message = 2;
+}
+message GetCollisionRiskPlanListRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+  string sat_name = 3;
+}
+message GetCollisionRiskPlanListResponse {
+  int32 code = 1;
+  string message = 2;
+  int64 count = 3;
+  repeated CollisionRiskAlarmPlan data = 4;
+}
+
+//
+message OrbitMaintenancePlan {
+  string calc_time = 1;
+  double crnt_altitude = 2;
+  double target_altitude = 3;
+  string exec_time = 4;
+  string params = 5;
+  double fuel_consumption = 6;
+  TMSStatus tms_status = 7;
+  string fds_task_id = 8;
+  string sat_name = 9;
+}
+
+message IssueOrbitMaintenancePlanRequest {
+  string sat_name = 1;
+}
+message IssueOrbitMaintenancePlanResponse {}
+
+message GetOrbitMaintenancePlanListRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+  string sat_name = 3;
+}
+message GetOrbitMaintenancePlanListResponse {
+  int32 code = 1;
+  string message = 2;
+  int64 count = 3;
+  repeated OrbitMaintenancePlan data = 4;
+}
+
+service TMSService {
+  //  导入碎片文件
+  rpc ImportDebrisFile(ImportDebrisFileRequest) returns (ImportDebrisFileResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/importDebrisFile"
+      body: "*"
+    };
+  }
+
+  //  查询碎片文件列表
+  rpc GetDebrisFileList(GetDebrisFileListRequest) returns (GetDebrisFileListResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/getDebrisFileList"
+      body: "*"
+    };
+  }
+
+  // 删除碎片文件
+  rpc DeleteDebrisFile(DeleteDebrisFileRequest) returns (DeleteDebrisFileResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/deleteDebrisFile"
+      body: "*"
+    };
+  }
+
+  // 获取最新碎片文件
+  rpc GetLatestDebrisFile(GetLatestDebrisFileRequest) returns (GetLatestDebrisFileResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/getLatestDebrisFile"
+      body: "*"
+    };
+  }
+  // 获取拍摄计划列表(cplan 按照卫星纬度，但是 cplan 下的 meta 显示所有卫星)
+  rpc GetCplanList(GetCplanListRequest) returns (GetCplanListResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/getcplanlist"
+      body: "*"
+    };
+  }
+  // 下发拍摄计划
+  rpc IssueCplan(IssueCplanRequest) returns (IssueCplanResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/issuecplan"
+      body: "*"
+    };
+  }
+  // 拒绝拍摄计划
+  rpc RejectCplan(RejectCplanRequest) returns (RejectCplanResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/rejectcplan"
+      body: "*"
+    };
+  }
+  // 获取星历表列表
+  rpc GetEphemerisPlanList(GetEphemerisPlanListRequest) returns (GetEphemerisPlanListResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/getephemerisplanlist"
+      body: "*"
+    };
+  }
+  // 下发数传星历表计划
+  rpc IssueDTEphemerisPlan(IssueDTEphemerisPlanRequest) returns (IssueDTEphemerisPlanResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/issuedtephemerisplan"
+      body: "*"
+    };
+  }
+  // 下发测控星历表计划
+  rpc IssueTTCEphemerisPlan(IssueTTCEphemerisPlanRequest) returns (IssueTTCEphemerisPlanResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/issuettcephemerisplan"
+      body: "*"
+    };
+  }
+  // 下发数传计划
+  rpc IssueDplan(IssueDplanRequest) returns (IssueDplanResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/issuedplan"
+      body: "*"
+    };
+  }
+  // 获取数传计划列表
+  rpc GetDplanList(GetDplanListRequest) returns (GetDplanListResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/getdplanlist"
+      body: "*"
+    };
+  }
+  // 拒绝数传计划
+  rpc RejectDplan(RejectDplanRequest) returns (RejectDplanResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/rejectdplan"
+      body: "*"
+    };
+  }
+  // 下发擦除计划
+  rpc IssueEplan(IssueEplanRequest) returns (IssueEplanResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/issueeplan"
+      body: "*"
+    };
+  }
+  // 获取擦除计划列表
+  rpc GetEplanList(GetEplanListRequest) returns (GetEplanListResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/geteplanlist"
+      body: "*"
+    };
+  }
+  // 拒绝擦除计划
+  rpc RejectEplan(RejectEplanRequest) returns (RejectEplanResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/rejecteplan"
+      body: "*"
+    };
+  }
+  // 下发碰撞规避计划
+  rpc IssueCollisionRiskAlarmPlan(IssueCollisionRiskAlarmPlanRequest) returns (IssueCollisionRiskAlarmPlanResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/issuecollisionRiskAlarmplan"
+      body: "*"
+    };
+  }
+  // 获取碰撞规避计划列表
+  rpc GetCollisionRiskPlanList(GetCollisionRiskPlanListRequest) returns (GetCollisionRiskPlanListResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/getcollisionriskplanlist"
+      body: "*"
+    };
+  }
+  // 下发轨道维持计划
+  rpc IssueOrbitMaintenancePlan(IssueOrbitMaintenancePlanRequest) returns (IssueOrbitMaintenancePlanResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/IssueOrbitMaintenancePlan"
+      body: "*"
+    };
+  }
+  // 获取轨道维持列表
+  rpc GetOrbitMaintenancePlanList(GetOrbitMaintenancePlanListRequest) returns (GetOrbitMaintenancePlanListResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/getorbitmaintenanceplanList"
+      body: "*"
+    };
+  }
+}

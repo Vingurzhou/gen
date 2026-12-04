@@ -1,0 +1,17 @@
+
+services:
+  openapi-generator:
+    image: openapitools/openapi-generator-cli:v7.12.0
+    container_name: tms-openapi-generator
+    volumes:
+      - /Users/zhouwenzhe/Code/microsate/ground/backend:/workspace
+    working_dir: /workspace
+    command:
+      - generate
+      - -i
+      - /workspace/proto/gen/openapiv2/cmd/gateway.swagger.json
+      - -g
+      - go
+      - -o
+      - /workspace/tms/telecmd
+      - --additional-properties=packageName=telecmd

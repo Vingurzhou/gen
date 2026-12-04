@@ -6,7 +6,7 @@ import "cmd/types.proto";
 import "google/api/annotations.proto";
 import "protoc-gen-openapiv2/options/annotations.proto";
 
-option go_package = "backend/proto/gen/go/pb;pb";
+option go_package = "backend/proto/gen/go/cmd;cmdPb";
 option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
   info: {
     title: "接口文档"
@@ -45,8 +45,6 @@ option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
   }
 };
 
-message Empty {}
-
 message GetCMDListReq {
   int32 limit = 2; // 限制数量
   int32 offset = 3; // 偏移量
@@ -84,6 +82,7 @@ message CreateCMDTaskReq {
   repeated string mark_list = 1; // 指令代号列表
   string prev_task_id = 2; // 前置任务ID
   cmd.types.CMDTask.TaskType task_type = 3; // 任务类型
+  string remark = 4;
 }
 
 message CreateCMDTaskResp {
@@ -117,6 +116,8 @@ message GetCMDTaskListReq {
 message GetCMDTaskListResp {
   repeated cmd.types.CMDTask taskList = 1; // 指令任务列表
   int64 count = 2; // 总数
+  int32 code = 3;
+  string message = 4;
 }
 
 message GetCMDTaskInfoReq {
@@ -132,7 +133,10 @@ message DeleteCmdTaskListReq {
   repeated string taskIDList = 1; // 任务ID列表
 }
 
-message DeleteCmdTaskListResp {}
+message DeleteCmdTaskListResp {
+  int32 code = 3;
+  string message = 4;
+}
 
 message UploadFileReq {
   // 该消息体在 HTTP 请求中以 multipart/form-data 形式传递文件内容
@@ -154,6 +158,7 @@ message ReverseCMDReq {
 
 message ReverseCMDResp {
   repeated cmd.types.Param paramList = 1; // 参数列表
+  cmd.types.CMD cmd = 2;
 }
 
 message SaveSatelliteReq {
@@ -196,10 +201,6 @@ message MergeCMDTaskResp {
   string taskID = 1; // 合并后的任务ID
   cmd.types.CMD cmd = 2; // 合并后的指令
   repeated cmd.types.Param paramList = 3; // 合并后的参数列表
-}
-
-message IssueCplanReq {
-  cmd.types.Cplan cplan = 1; // 任务规划
 }
 
 message GetSubSystemListReq {}
@@ -273,10 +274,19 @@ message CreateAndFillCMDTaskRequest {
   cmd.types.CMDTask.TaskType task_type = 4; // 任务类型
   string sat_name = 5; // 卫星名称
   string request_id = 6; // 请求ID
+  string remark = 7;
 }
 message CreateAndFillCMDTaskResponse {
   CreateCMDTaskResp create_resp = 1; // 创建任务响应
   FillCMDTaskResp fill_resp = 2; // 填充任务响应
+  int32 code = 3;
+  string message = 4;
+}
+message ExportTaskListBinZipRequest {
+  repeated string task_id_list = 1;
+}
+message ExportTaskListBinZipResponse {
+  string file_path = 1;
 }
 
 //
@@ -400,13 +410,6 @@ service GatewayService {
       body: "*"
     };
   }
-  // 任务规划系统 下发 cplan
-  rpc IssueCplan(IssueCplanReq) returns (Empty) {
-    option (google.api.http) = {
-      post: "/v1/issuecplan"
-      body: "*"
-    };
-  }
   // 合并指令任务
   rpc MergeCMDTask(MergeCMDTaskReq) returns (MergeCMDTaskResp) {
     option (google.api.http) = {
@@ -488,6 +491,13 @@ service GatewayService {
   rpc CreateAndFillCMDTask(CreateAndFillCMDTaskRequest) returns (CreateAndFillCMDTaskResponse) {
     option (google.api.http) = {
       post: "/v1/cmd/createandfillcmdtask"
+      body: "*"
+    };
+  }
+  // 导出任务列表为bin压缩包
+  rpc ExportTaskListBinZip(ExportTaskListBinZipRequest) returns (ExportTaskListBinZipResponse) {
+    option (google.api.http) = {
+      post: "/v1/cmd/exporttasklistbinzip"
       body: "*"
     };
   }

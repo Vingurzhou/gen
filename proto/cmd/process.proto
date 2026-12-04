@@ -4,7 +4,7 @@ package cmd.prcoess;
 
 import "cmd/types.proto";
 
-option go_package = "backend/proto/gen/go/pb;pb";
+option go_package = "backend/proto/gen/go/cmd;cmdPb";
 
 message Excel2CMDListReq {
   string filePath = 1;
@@ -51,6 +51,7 @@ message CMD2ParamListReq {
 
 message CMD2ParamListResp {
   repeated cmd.types.Param paramList = 1;
+  cmd.types.CMD cmd = 2;
 }
 
 message MergeParamList2CMDReq {
@@ -96,9 +97,18 @@ message RepeatParamList2ExcelResponse {
   string file_path = 1;
 }
 
+message ParamList2BinRequest {
+  repeated cmd.types.Param param_list = 1;
+  cmd.types.Satellite satellite = 2;
+}
+message ParamList2BinResponse {
+  string file_path = 1;
+}
+
 ////////////////////////////////////////////////////////////////
-service Process {
+service ProcessService {
   rpc Excel2CMDList(Excel2CMDListReq) returns (Excel2CMDListResp);
+  rpc Excel2ENCMDList(Excel2CMDListReq) returns (Excel2CMDListResp);
   // rpc GetCMDTemp(GetCMDTempReq) returns (GetCMDTempResp);
   rpc ParamList2CMD(ParamList2CMDReq) returns (ParamList2CMDResp);
   rpc CMD2ParamList(CMD2ParamListReq) returns (CMD2ParamListResp);
@@ -107,4 +117,5 @@ service Process {
   rpc TaskList2Excel(TaskList2ExcelRequest) returns (TaskList2ExcelResponse);
   rpc Excel2TaskList(Excel2TaskListRequest) returns (Excel2TaskListResponse);
   rpc RepeatParamList2Excel(RepeatParamList2ExcelRequest) returns (RepeatParamList2ExcelResponse);
+  rpc ParamList2Bin(ParamList2BinRequest) returns (ParamList2BinResponse);
 }

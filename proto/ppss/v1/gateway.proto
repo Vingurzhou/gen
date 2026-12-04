@@ -1,0 +1,307 @@
+syntax = "proto3";
+
+package ppss.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "backend/proto/gen/go/ppss/v1;ppssPb";
+
+message StationsOuterData {
+  string station_name = 1;
+  bool enabled = 2;
+  int64 station_id = 3;
+  double latitude = 4;
+  double longitude = 5;
+  double altitude = 6;
+  double elevation = 7;
+  double min_peak_ele = 8;
+  double horizon_min_ele = 9;
+  int32 delay = 10;
+  string station_code = 11;
+}
+message GetStationsOuterRequest {
+  bool enabled = 1;
+}
+
+message GetStationsOuterResponse {
+  int32 code = 1;
+  string msg = 2;
+  repeated StationsOuterData data = 3;
+}
+message GetAvailablePassesRequest {
+  string satellite_id = 1;
+  string cplan_id = 2;
+  repeated int32 apply_status_list = 3;
+  string start_time = 4;
+  string end_time = 5;
+  string operation_mode = 6;
+  string uplink_mode = 7;
+  repeated int32 antennae_sel = 8;
+  int32 limit = 9;
+  int32 offset = 10;
+  string order = 11;
+  repeated string task_type_list = 12;
+  repeated int32 circle_num = 13;
+}
+
+message GetAvailablePassesResponse {
+  int32 code = 1;
+  string msg = 2;
+  string satellite_id = 3;
+  repeated GetAvailablePasssesData available_passes = 4;
+  int64 count = 5;
+}
+
+message GetAvailablePasssesData {
+  int32 id = 1;
+  string sat_code = 2;
+  string user_name = 3;
+  string task_id = 4;
+  string cplan_id = 5;
+  int32 station_id = 6;
+  int32 circle_num = 7;
+  double start_az = 8;
+  double az_at_peak = 9;
+  double peak_el = 10;
+  double end_az = 11;
+  int32 apply_status = 12;
+  int32 apply_fail_num = 13;
+  string task_type = 14;
+  string start_time = 15;
+  string peak_time = 16;
+  string end_time = 17;
+  string supported_modes = 18;
+  bool time_edited = 19;
+  bool lock_unconflict = 20;
+  bool real_time = 21;
+  int32 priority = 22;
+  bool conflict = 23;
+  string safe_start_time = 24;
+  string safe_end_time = 25;
+  double station_longitude = 26;
+  double station_latitude = 27;
+}
+message GetAvailablePassesNewRequest {
+  string satellite_id = 1;
+  string start_time = 2;
+  string end_time = 3;
+  string uplink_mode = 4;
+  repeated int32 antennae_sel = 5;
+}
+
+message GetAvailablePassesNewResponse {
+  int32 code = 1;
+  string msg = 2;
+  repeated Circle circle_list = 3;
+  string latest_tle = 4;
+  string latest_tle_updated_at = 5;
+}
+
+message Circle {
+  int32 circle_num = 1;
+  repeated GetAvailablePasssesData pass_list = 2;
+}
+
+message GetSiteInfoRequest {
+  string sat_code = 1;
+  string user_name = 2;
+}
+
+message GetSiteInfoResponse {
+  int32 code = 1;
+  string msg = 2;
+  int32 operation_mode = 3;
+  string uplink_mode = 4;
+  repeated int32 antennae_sel = 5;
+}
+message AddAvailablePassesData {
+  string sat_code = 1;
+  string user_name = 2;
+  string task_id = 3;
+  int32 station_id = 4;
+  int32 circle_num = 5;
+  double start_az = 6;
+  double az_at_peak = 7;
+  double peak_el = 8;
+  double end_az = 9;
+  string task_type = 10;
+  string start_time = 11;
+  string peak_time = 12;
+  string end_time = 13;
+  string safe_start_time = 14;
+  string safe_end_time = 15;
+  int32 apply_status = 16;
+}
+message AddAvailablePassesRequest {
+  string start = 1;
+  repeated AddAvailablePassesData data = 2;
+  string tle = 3;
+  string update_t = 4;
+  string sat_code = 5;
+}
+
+message AddAvailablePassesResponse {
+  int32 code = 1;
+  string msg = 2;
+}
+
+message SyncAddAvailablePassesRequest {
+  repeated AddAvailablePassesData data = 1;
+  string sat_code = 2;
+}
+
+message SyncAddAvailablePassesResponse {
+  int32 code = 1;
+  string msg = 2;
+}
+
+message EditPassRequest {
+  string sat_code = 1;
+  string task_id = 2;
+  string start_time = 3;
+  string end_time = 4;
+  string task_type = 5;
+  bool time_edited = 6;
+  bool lock_unconflict = 7;
+  bool force = 8;
+  string safe_start_time = 9;
+  string safe_end_time = 10;
+}
+
+message EditPassResponse {
+  int32 code = 1;
+  string msg = 2;
+}
+
+message ApplyPassesRequest {
+  repeated ApplyPassesData data = 1;
+}
+
+message ApplyPassesResponse {
+  int32 code = 1;
+  string msg = 2;
+  repeated ApplyPassAnsData data = 3;
+}
+
+message SetSiteInfoRequest {
+  string sat_code = 1;
+  string user_name = 2;
+  int32 operation_mode = 3;
+  string uplink_mode = 4;
+  repeated int32 antennae_sel = 5;
+}
+message SetSiteInfoResponse {
+  int32 code = 1;
+  string msg = 2;
+}
+message UpdateSiteInfoRequest {
+  int32 site_id = 1;
+  double min_peak_ele = 2;
+  double horizon_min_ele = 3;
+}
+message UpdateSiteInfoResponse {
+  int32 code = 1;
+  string msg = 2;
+}
+
+message ApplyPassesData {
+  int32 id = 1;
+  string end_time = 2;
+  string satellite = 3;
+  string start_time = 4;
+  int32 station_id = 5;
+  string task_type = 6;
+  string task_id = 7;
+  bool time_edited = 8;
+  bool lock_unconflict = 9;
+}
+
+message ApplyPassAnsData {
+  string req_id = 1;
+  string task_id = 2;
+  string error = 3;
+  ApplyPassAnsReservationStatus reservation_status = 4;
+  string start_time = 5;
+  string stop_time = 6;
+  string satellite_id = 7;
+  string designation = 8;
+  string configuration_name = 9;
+  // ApplyPassAnsPrepass prepass = 10;
+  // ApplyPassAnsPostpass postpass = 11;
+  // ApplyPassAnsPrepassTest prepass_test = 12;
+  repeated string activities = 13;
+  repeated string scenario_activities = 14;
+}
+
+message ApplyPassAnsReservationStatus {
+  string status = 1;
+  string status_detail = 2;
+}
+
+service PPSSService {
+  //获取站点列表
+  rpc GetStationsOuter(GetStationsOuterRequest) returns (GetStationsOuterResponse) {
+    option (google.api.http) = {get: "/task/getStationsOuter"};
+  }
+  // 获取已申请/执行中/已执行的弧段
+  rpc GetAvailablePasses(GetAvailablePassesRequest) returns (GetAvailablePassesResponse) {
+    option (google.api.http) = {
+      post: "/task/getAvailablePasses"
+      body: "*"
+    };
+  }
+  // 获取可用弧段
+  rpc GetAvailablePassesNew(GetAvailablePassesNewRequest) returns (GetAvailablePassesNewResponse) {
+    option (google.api.http) = {
+      post: "/task/getAvailablePassesNew"
+      body: "*"
+    };
+  }
+  // 获取站点配置
+  rpc GetSiteInfo(GetSiteInfoRequest) returns (GetSiteInfoResponse) {
+    option (google.api.http) = {get: "/task/getSiteInfo"};
+  }
+  // sfds添加弧段
+  rpc AddAvailablePasses(AddAvailablePassesRequest) returns (AddAvailablePassesResponse) {
+    option (google.api.http) = {
+      post: "/task/addAvailablePasses"
+      body: "*"
+    };
+  }
+  // internalpass添加弧段
+  rpc SyncAddAvailablePasses(SyncAddAvailablePassesRequest) returns (SyncAddAvailablePassesResponse) {
+    option (google.api.http) = {
+      post: "/task/syncAddAvailablePasses"
+      body: "*"
+    };
+  }
+  // 编辑过境任务
+  rpc EditPass(EditPassRequest) returns (EditPassResponse) {
+    option (google.api.http) = {
+      post: "/pass/edit"
+      body: "*"
+    };
+  }
+  // 申请过境任务
+  rpc ApplyPasses(ApplyPassesRequest) returns (ApplyPassesResponse) {
+    option (google.api.http) = {
+      post: "/task/applyPasses"
+      body: "*"
+    };
+  }
+
+  // 弧段配置
+  rpc SetSiteInfo(SetSiteInfoRequest) returns (SetSiteInfoResponse) {
+    option (google.api.http) = {
+      post: "/task/setSiteInfo"
+      body: "*"
+    };
+  }
+  // 更新站点信息
+  rpc UpdateSiteInfo(UpdateSiteInfoRequest) returns (UpdateSiteInfoResponse) {
+    option (google.api.http) = {
+      post: "/site/update"
+      body: "*"
+    };
+  }
+}

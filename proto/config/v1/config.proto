@@ -19,8 +19,12 @@ message Config {
   Service gateway = 1;
   Service process = 2;
   Service gsio = 3;
-  Service pass = 4;
+  Service ppss = 4;
   Redisoptions redis_options = 5;
   string file_dir = 6;
   Service cfgmngr = 7;
+  Service sis = 8;
+  Service tms = 9;
+  Service datamngr = 10;
+  Service fds = 11;
 }

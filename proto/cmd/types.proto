@@ -4,7 +4,7 @@ package cmd.types;
 
 import "google/protobuf/timestamp.proto";
 
-option go_package = "backend/proto/gen/go/pb;pb";
+option go_package = "backend/proto/gen/go/cmd;cmdPb";
 
 message Param {
   string inputName = 1;
@@ -22,7 +22,11 @@ message Param {
   // string          range               = 13; // 范围
   string repeatTimes = 14; // 重复次数
 }
-
+enum Language {
+  LANGUAGE_UNSPECIFIED = 0;
+  LANGUAGE_ZH = 1;
+  LANGUAGE_EN = 2;
+}
 message CMD {
   string mark = 1; // 代号
   string subSystem = 2; // 分系统
@@ -40,6 +44,7 @@ message CMD {
   string type = 15; // 上行遥控格式
   string user = 16; // 用户勤务字
   string mapID = 17; // 多路复用访问标识符
+  Language language = 18;
 }
 
 message CMDTask {
@@ -48,18 +53,28 @@ message CMDTask {
   string id = 3; // 任务id
   TaskType tasktype = 4; // 类型
   enum TaskType {
-    Normal = 0;
-    PlatForm = 1;
-    Cplan = 2;
+    Normal = 0; //默认
+    PlatForm = 1; //平台
+    Payload = 2; //载荷
     Merge = 3;
+    Hidden = 4;
   }
-  string cplanID = 6; // cplanid
-  string metaID = 7; // 元任务id
+  // string cplanID = 6; // cplanid
+  // string metaID = 7; // 元任务id
   string fillReq = 8; // 请求
   string client_ip = 9;
   bool highlight = 10;
   string rank = 11;
   repeated CMDTask cmd_task_list = 12;
+  string remark = 13;
+  string msg_from = 14;
+  enum MsgFrom {
+    MSG_FROM_UNSPECIFIED = 0;
+    MSG_FROM_FILLCMDTASK = 1;
+    MSG_FROM_DELETECMDTASKLIST = 2;
+    MSG_FROM_SENDCMDTASKLIST = 3;
+  }
+  string sat_name = 15;
 }
 
 message CMDRecord {
@@ -118,7 +133,9 @@ message Satellite {
     SEND_TYPE_SIS = 3; // sis
     SEND_TYPE_TRANSFORM = 4; // 地测
     SEND_TYPE_DIRECT = 5; // 直发
+    SEND_TYPE_AMS = 6; // ams
   }
+  Language language = 17;
 }
 
 message Destination {
@@ -127,12 +144,29 @@ message Destination {
   string label = 3;
 }
 
-message Cplan {
-  string cplanID = 1;
-  repeated Meta metaList = 2;
-  string satelliteName = 3;
-  message Meta {
-    repeated CMD cmdList = 1;
-    string metaID = 2;
-  }
+// message Cplan {
+//   string cplanID = 1;
+//   repeated Meta metaList = 2;
+//   string satelliteName = 3;
+//   message Meta {
+//     repeated CMD cmdList = 1;
+//     string metaID = 2;
+//   }
+// }
+
+enum Stream {
+  STREAM_UNSPECIFIED = 0;
+  STREAM_CMDTASK = 1;
+}
+enum StreamKey {
+  STREAM_KEY_UNSPECIFIED = 0;
+  STREAM_KEY_CMDTASK = 1;
+}
+enum StreamGroup {
+  STREAM_GROUP_UNSPECIFIED = 0;
+  STREAM_GROUP_TMS = 1;
+}
+enum StreamGroupConsumer {
+  STREAM_GROUP_CONSUMER_UNSPECIFIED = 0;
+  STREAM_GROUP_CONSUMER_CMDTASK = 1;
 }
