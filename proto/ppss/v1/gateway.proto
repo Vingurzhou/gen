@@ -238,6 +238,8 @@ message ApplyPassAnsReservationStatus {
   string status_detail = 2;
 }
 
+message UpdateArrangedARCApplyStatusRequest {}
+message UpdateArrangedARCApplyStatusResponse {}
 service PPSSService {
   //获取站点列表
   rpc GetStationsOuter(GetStationsOuterRequest) returns (GetStationsOuterResponse) {
@@ -301,6 +303,13 @@ service PPSSService {
   rpc UpdateSiteInfo(UpdateSiteInfoRequest) returns (UpdateSiteInfoResponse) {
     option (google.api.http) = {
       post: "/site/update"
+      body: "*"
+    };
+  }
+  // 更新已申请弧段状态
+  rpc UpdateArrangedARCApplyStatus(UpdateArrangedARCApplyStatusRequest) returns (UpdateArrangedARCApplyStatusResponse) {
+    option (google.api.http) = {
+      post: "/ppss/updatearrangedarcapplystatus"
       body: "*"
     };
   }

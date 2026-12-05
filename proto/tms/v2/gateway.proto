@@ -14,9 +14,9 @@ message TMS {
 }
 enum TMSStatus {
   TMS_STATUS_UNSPECIFIED = 0;
-  TMS_STATUS_FILLED = 1; //已装填/已生成/已下发/未上注 1
+  TMS_STATUS_FILLED = 1; //已装填/已生成/已下发/未上注/有未上注叫执行中 1
   TMS_STATUS_CMD_DELETED = 2; //遥控删除 2
-  TMS_STATUS_SENT = 3; //已发送/已上注 3
+  TMS_STATUS_SENT = 3; //已发送/已上注/全部已发送叫已执行 3
   TMS_STATUS_SAT_DELETED = 4; //星上删除 4
   TMS_STATUS_SAT_ERASED = 5; //星上擦除 5
 }
@@ -49,12 +49,13 @@ message ImportDebrisFileResponse {
 message GetDebrisFileListRequest {
   int32 limit = 1;
   int32 offset = 2;
+  string sat_name = 3;
 }
 
 message GetDebrisFileListResponse {
   int32 code = 1;
   string message = 2;
-  int64 count = 3;
+  int32 count = 3;
   repeated DebrisFileInfo data = 4;
 }
 
@@ -115,8 +116,9 @@ message GetCplanListRequest {
 message GetCplanListResponse {
   int32 code = 1;
   string message = 2;
-  int64 count = 3;
+  int32 count = 3;
   repeated Cplan data = 4;
+  string sat_name = 5;
 }
 
 message IssueCplanRequest {
@@ -140,8 +142,9 @@ message GetOrbitMaintenancePlanRequest {
 message GetOrbitMaintenancePlanResponse {
   int32 code = 1;
   string message = 2;
-  int64 count = 3;
+  int32 count = 3;
   repeated OrbitMaintenancePlan data = 4;
+  string sat_name = 5;
 }
 
 //
@@ -157,16 +160,19 @@ message EphemerisPlan {
   string type_name = 4;
   string cmd_task_id = 5;
   string uuid = 6;
+  string issued_at = 7;
+  string sent_at = 8;
 }
 message GetEphemerisPlanListRequest {
   int32 limit = 1;
   int32 offset = 2;
   repeated int32 type_list = 3;
+  string sat_name = 4;
 }
 message GetEphemerisPlanListResponse {
   int32 code = 1;
   string message = 2;
-  int64 count = 3;
+  int32 count = 3;
   repeated EphemerisPlan data = 4;
 }
 
@@ -192,6 +198,7 @@ message Dplan {
   string ppss_task_id = 11; //弧段 taskid
   string mps_cplan_meta_id = 12; //关联的元任务 id
   string cmd_task_id = 13;
+  string sent_at = 14;
 }
 message IssueDplanRequest {
   repeated Dplan dplan_list = 1;
@@ -206,11 +213,12 @@ message GetDplanListRequest {
   int32 limit = 1;
   int32 offset = 2;
   repeated int32 status_list = 3;
+  string sat_name = 4;
 }
 message GetDplanListResponse {
   int32 code = 1;
   string message = 2;
-  int64 count = 3;
+  int32 count = 3;
   repeated Dplan data = 4;
 }
 
@@ -241,11 +249,12 @@ message GetEplanListRequest {
   int32 limit = 1;
   int32 offset = 2;
   repeated int32 status_list = 3;
+  string sat_name = 4;
 }
 message GetEplanListResponse {
   int32 code = 1;
   string message = 2;
-  int64 count = 3;
+  int32 count = 3;
   repeated Eplan data = 4;
 }
 
@@ -278,7 +287,7 @@ message GetCollisionRiskPlanListRequest {
 message GetCollisionRiskPlanListResponse {
   int32 code = 1;
   string message = 2;
-  int64 count = 3;
+  int32 count = 3;
   repeated CollisionRiskAlarmPlan data = 4;
 }
 
@@ -308,10 +317,17 @@ message GetOrbitMaintenancePlanListRequest {
 message GetOrbitMaintenancePlanListResponse {
   int32 code = 1;
   string message = 2;
-  int64 count = 3;
+  int32 count = 3;
   repeated OrbitMaintenancePlan data = 4;
 }
 
+message ConsumeCmdTaskRequest {
+  string sat_name = 1;
+}
+message ConsumeCmdTaskResponse {}
+
+message UpdateCplanStatusRequest {}
+message UpdateCplanStatusResponse {}
 service TMSService {
   //  导入碎片文件
   rpc ImportDebrisFile(ImportDebrisFileRequest) returns (ImportDebrisFileResponse) {
@@ -453,6 +469,21 @@ service TMSService {
   rpc GetOrbitMaintenancePlanList(GetOrbitMaintenancePlanListRequest) returns (GetOrbitMaintenancePlanListResponse) {
     option (google.api.http) = {
       post: "/api/tms/v2/getorbitmaintenanceplanList"
+      body: "*"
+    };
+  }
+  //定时任务接口//////////////////////////////////////////////
+  // 消费指令任务
+  rpc ConsumeCmdTask(ConsumeCmdTaskRequest) returns (ConsumeCmdTaskResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/consumecmdtask"
+      body: "*"
+    };
+  }
+  // 更新 cplan 状态
+  rpc UpdateCplanStatus(UpdateCplanStatusRequest) returns (UpdateCplanStatusResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/updatecplanstatus"
       body: "*"
     };
   }

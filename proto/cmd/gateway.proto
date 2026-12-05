@@ -289,6 +289,12 @@ message ExportTaskListBinZipResponse {
   string file_path = 1;
 }
 
+message ModifyCMDTaskTypeRequest {
+  cmd.types.CMDTask.TaskType task_type = 1;
+  repeated string task_id_list = 2;
+}
+message ModifyCMDTaskTypeResponse {}
+
 //
 service GatewayService {
   // 获取指令列表
@@ -498,6 +504,13 @@ service GatewayService {
   rpc ExportTaskListBinZip(ExportTaskListBinZipRequest) returns (ExportTaskListBinZipResponse) {
     option (google.api.http) = {
       post: "/v1/cmd/exporttasklistbinzip"
+      body: "*"
+    };
+  }
+  // 修改任务类型
+  rpc ModifyCMDTaskType(ModifyCMDTaskTypeRequest) returns (ModifyCMDTaskTypeResponse) {
+    option (google.api.http) = {
+      post: "/v1/cmd/modifycmdtasktype"
       body: "*"
     };
   }
