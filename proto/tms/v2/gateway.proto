@@ -272,6 +272,13 @@ message CollisionRiskAlarmPlan {
   string sat_name = 5;
   TMSStatus tms_status = 6;
 }
+message AddCollisionRiskAlarmPlanRequest {
+  repeated CollisionRiskAlarmPlan collision_risk_alarm_plan_list = 2;
+}
+message AddCollisionRiskAlarmPlanResponse {
+  int32 code = 1;
+  string message = 2;
+}
 message IssueCollisionRiskAlarmPlanRequest {
   string sat_name = 1;
 }
@@ -302,6 +309,14 @@ message OrbitMaintenancePlan {
   TMSStatus tms_status = 7;
   string fds_task_id = 8;
   string sat_name = 9;
+}
+
+message AddOrbitMaintenancePlanRequest {
+  repeated OrbitMaintenancePlan orbit_maintenance_plan_list = 1;
+}
+message AddOrbitMaintenancePlanResponse {
+  int32 code = 1;
+  string message = 2;
 }
 
 message IssueOrbitMaintenancePlanRequest {
@@ -444,6 +459,13 @@ service TMSService {
       body: "*"
     };
   }
+  // 添加碰撞规避计划
+  rpc AddCollisionRiskAlarmPlan(AddCollisionRiskAlarmPlanRequest) returns (AddCollisionRiskAlarmPlanResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/addcollisionRiskAlarmplan"
+      body: "*"
+    };
+  }
   // 下发碰撞规避计划
   rpc IssueCollisionRiskAlarmPlan(IssueCollisionRiskAlarmPlanRequest) returns (IssueCollisionRiskAlarmPlanResponse) {
     option (google.api.http) = {
@@ -455,6 +477,13 @@ service TMSService {
   rpc GetCollisionRiskPlanList(GetCollisionRiskPlanListRequest) returns (GetCollisionRiskPlanListResponse) {
     option (google.api.http) = {
       post: "/api/tms/v2/getcollisionriskplanlist"
+      body: "*"
+    };
+  }
+  // 添加轨道维持计划
+  rpc AddOrbitMaintenancePlan(AddOrbitMaintenancePlanRequest) returns (AddOrbitMaintenancePlanResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/addorbitmaintenanceplan"
       body: "*"
     };
   }
