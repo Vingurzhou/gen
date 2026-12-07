@@ -34,10 +34,10 @@ option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
   }
 
   security: {
-    security_requirement: {
-      key: "Authorization"
-      value: {}
-    }
+    // security_requirement: {
+    //   key: "Authorization"
+    //   value: {}
+    // }
     security_requirement: {
       key: "satname"
       value: {}
@@ -97,8 +97,8 @@ message GetCMDRecordListReq {
   string mark = 7; // 指令标记
   repeated string timeRange = 8; // 时间范围
   string packetName = 9; // 指令名称(叫包名是历史遗留原因)
-  repeated string cplanIDList = 10; // cplanid
-  repeated string metaIDList = 11; // 元任务id
+  // repeated string cplanIDList = 10; // cplanid
+  // repeated string metaIDList = 11; // 元任务id
 }
 
 message GetCMDRecordListResp {
@@ -328,7 +328,7 @@ service GatewayService {
     };
   }
 
-  // 指令记录列表:可以通过cplanid和metaid等信息查找对应的指令状态
+  // 指令记录列表
   rpc GetCMDRecordList(GetCMDRecordListReq) returns (GetCMDRecordListResp) {
     option (google.api.http) = {
       post: "/v1/cmd/getcmdrecordlist"

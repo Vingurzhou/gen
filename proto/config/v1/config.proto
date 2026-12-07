@@ -27,4 +27,5 @@ message Config {
   Service tms = 9;
   Service datamngr = 10;
   Service fds = 11;
+  Service ams = 12;
 }

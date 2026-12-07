@@ -14,11 +14,12 @@ message TMS {
 }
 enum TMSStatus {
   TMS_STATUS_UNSPECIFIED = 0;
-  TMS_STATUS_FILLED = 1; //已装填/已生成/已下发/未上注/有未上注叫执行中 1
-  TMS_STATUS_CMD_DELETED = 2; //遥控删除 2
-  TMS_STATUS_SENT = 3; //已发送/已上注/全部已发送叫已执行 3
-  TMS_STATUS_SAT_DELETED = 4; //星上删除 4
-  TMS_STATUS_SAT_ERASED = 5; //星上擦除 5
+  TMS_STATUS_FILLED = 1; //指令已装填/指令已生成/已下发/指令未上注/有未上注指令也叫执行中 1
+  TMS_STATUS_CMD_DELETED = 2; //遥控指令删除 2
+  TMS_STATUS_SENT = 3; //指令已发送/指令已上注/全部指令已发送叫已执行 3
+  TMS_STATUS_SAT_DELETED = 4; //星上指令删除 4
+  TMS_STATUS_SAT_ERASED = 5; //星上指令擦除 5
+  TMS_STATUS_SAT_PLANNING = 6; //指令未装填/规划中/计算中 6
 }
 enum TMSType {
   TMS_TYPE_UNSPECIFIED = 0;
@@ -33,23 +34,26 @@ message DebrisFileInfo {
   string import_t = 1;
   string file_name = 2;
   string file_path = 3;
+  string file_size = 4;
+  string sat_name = 5;
 }
 
 message ImportDebrisFileRequest {
-  string file_name = 1;
-  bytes file_content = 2;
+  repeated DebrisFileInfo debris_file_list = 1;
 }
 
 message ImportDebrisFileResponse {
   int32 code = 1;
   string message = 2;
-  DebrisFileInfo data = 3;
 }
 
 message GetDebrisFileListRequest {
   int32 limit = 1;
   int32 offset = 2;
   string sat_name = 3;
+  string dir = 4;
+  string recursive = 5;
+  string extension = 6;
 }
 
 message GetDebrisFileListResponse {
@@ -57,11 +61,12 @@ message GetDebrisFileListResponse {
   string message = 2;
   int32 count = 3;
   repeated DebrisFileInfo data = 4;
+  string msg = 5;
 }
 
 message DeleteDebrisFileRequest {
-  string file = 1;
-  string file_path = 2;
+  // string file = 1;
+  string file_path = 1;
 }
 
 message DeleteDebrisFileResponse {
@@ -133,7 +138,10 @@ message IssueCplanResponse {
 message RejectCplanRequest {
   string mps_cplan_id = 1;
 }
-message RejectCplanResponse {}
+message RejectCplanResponse {
+  int32 code = 1;
+  string message = 2;
+}
 
 message GetOrbitMaintenancePlanRequest {
   int32 limit = 1;
@@ -179,12 +187,18 @@ message GetEphemerisPlanListResponse {
 message IssueDTEphemerisPlanRequest {
   string sat_name = 1;
 }
-message IssueDTEphemerisPlanResponse {}
+message IssueDTEphemerisPlanResponse {
+  int32 code = 1;
+  string message = 2;
+}
 
 message IssueTTCEphemerisPlanRequest {
   string sat_name = 1;
 }
-message IssueTTCEphemerisPlanResponse {}
+message IssueTTCEphemerisPlanResponse {
+  int32 code = 1;
+  string message = 2;
+}
 
 //
 message Dplan {
@@ -225,7 +239,10 @@ message GetDplanListResponse {
 message RejectDplanRequest {
   string mps_dplan_id = 1;
 }
-message RejectDplanResponse {}
+message RejectDplanResponse {
+  int32 code = 1;
+  string message = 2;
+}
 
 //
 message Eplan {
@@ -235,6 +252,7 @@ message Eplan {
   TMSStatus tms_status = 4;
   string tms_status_name = 5;
   string cmd_task_id = 6;
+  string sent_at = 7;
 }
 message IssueEplanRequest {
   repeated Eplan eplan_list = 1;
@@ -261,7 +279,10 @@ message GetEplanListResponse {
 message RejectEplanRequest {
   string mps_eplan_id = 1;
 }
-message RejectEplanResponse {}
+message RejectEplanResponse {
+  int32 code = 1;
+  string message = 2;
+}
 
 //
 message CollisionRiskAlarmPlan {
@@ -271,7 +292,16 @@ message CollisionRiskAlarmPlan {
   string target_sat_noard_id = 4;
   string sat_name = 5;
   TMSStatus tms_status = 6;
+  double min_distance = 7;
 }
+message CalCollisionRiskAlarmPlanRequest {
+  string sat_name = 1;
+}
+message CalCollisionRiskAlarmPlanResponse {
+  int32 code = 1;
+  string message = 2;
+}
+
 message AddCollisionRiskAlarmPlanRequest {
   repeated CollisionRiskAlarmPlan collision_risk_alarm_plan_list = 2;
 }
@@ -280,7 +310,7 @@ message AddCollisionRiskAlarmPlanResponse {
   string message = 2;
 }
 message IssueCollisionRiskAlarmPlanRequest {
-  string sat_name = 1;
+  string fds_task_id = 1;
 }
 message IssueCollisionRiskAlarmPlanResponse {
   int32 code = 1;
@@ -310,7 +340,13 @@ message OrbitMaintenancePlan {
   string fds_task_id = 8;
   string sat_name = 9;
 }
-
+message CalOrbitMaintenancePlanRequest {
+  string sat_name = 1;
+}
+message CalOrbitMaintenancePlanResponse {
+  int32 code = 1;
+  string message = 2;
+}
 message AddOrbitMaintenancePlanRequest {
   repeated OrbitMaintenancePlan orbit_maintenance_plan_list = 1;
 }
@@ -320,9 +356,12 @@ message AddOrbitMaintenancePlanResponse {
 }
 
 message IssueOrbitMaintenancePlanRequest {
-  string sat_name = 1;
+  string fds_task_id = 1;
 }
-message IssueOrbitMaintenancePlanResponse {}
+message IssueOrbitMaintenancePlanResponse {
+  int32 code = 1;
+  string message = 2;
+}
 
 message GetOrbitMaintenancePlanListRequest {
   int32 limit = 1;
@@ -459,6 +498,13 @@ service TMSService {
       body: "*"
     };
   }
+  // 规划碰撞规避计划
+  rpc CalCollisionRiskAlarmPlan(CalCollisionRiskAlarmPlanRequest) returns (CalCollisionRiskAlarmPlanResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/calcollisionriskalarmplan"
+      body: "*"
+    };
+  }
   // 添加碰撞规避计划
   rpc AddCollisionRiskAlarmPlan(AddCollisionRiskAlarmPlanRequest) returns (AddCollisionRiskAlarmPlanResponse) {
     option (google.api.http) = {
@@ -477,6 +523,13 @@ service TMSService {
   rpc GetCollisionRiskPlanList(GetCollisionRiskPlanListRequest) returns (GetCollisionRiskPlanListResponse) {
     option (google.api.http) = {
       post: "/api/tms/v2/getcollisionriskplanlist"
+      body: "*"
+    };
+  }
+  // 规划轨道维持计划
+  rpc CalOrbitMaintenancePlan(CalOrbitMaintenancePlanRequest) returns (CalOrbitMaintenancePlanResponse) {
+    option (google.api.http) = {
+      post: "/api/tms/v2/calorbitmaintenanceplan"
       body: "*"
     };
   }
