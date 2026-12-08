@@ -213,6 +213,7 @@ message Dplan {
   string mps_cplan_meta_id = 12; //关联的元任务 id
   string cmd_task_id = 13;
   string sent_at = 14;
+  string issued_at = 15; //下发时间
 }
 message IssueDplanRequest {
   repeated Dplan dplan_list = 1;
@@ -253,6 +254,7 @@ message Eplan {
   string tms_status_name = 5;
   string cmd_task_id = 6;
   string sent_at = 7;
+  string issued_at = 8; //下发时间
 }
 message IssueEplanRequest {
   repeated Eplan eplan_list = 1;
@@ -293,6 +295,8 @@ message CollisionRiskAlarmPlan {
   string sat_name = 5;
   TMSStatus tms_status = 6;
   double min_distance = 7;
+  string issued_at = 8; //下发时间
+  string sent_at = 9; //发送时间
 }
 message CalCollisionRiskAlarmPlanRequest {
   string sat_name = 1;
@@ -339,6 +343,8 @@ message OrbitMaintenancePlan {
   TMSStatus tms_status = 7;
   string fds_task_id = 8;
   string sat_name = 9;
+  string issued_at = 10; //下发时间
+  string sent_at = 11; //发送时间
 }
 message CalOrbitMaintenancePlanRequest {
   string sat_name = 1;

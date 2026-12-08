@@ -9,7 +9,7 @@ option go_package = "backend/proto/gen/go/ppss/v1;ppssPb";
 message StationsOuterData {
   string station_name = 1;
   bool enabled = 2;
-  int64 station_id = 3;
+  int32 station_id = 3;
   double latitude = 4;
   double longitude = 5;
   double altitude = 6;
@@ -49,7 +49,7 @@ message GetAvailablePassesResponse {
   string msg = 2;
   string satellite_id = 3;
   repeated GetAvailablePasssesData available_passes = 4;
-  int64 count = 5;
+  int32 count = 5;
 }
 
 message GetAvailablePasssesData {
@@ -240,6 +240,27 @@ message ApplyPassAnsReservationStatus {
 
 message UpdateArrangedARCApplyStatusRequest {}
 message UpdateArrangedARCApplyStatusResponse {}
+
+message CancelPlanData {
+  int32 id = 1;
+  int32 gis_id = 2;
+  string task_id = 3;
+  bool force = 4;
+}
+message CancelPlanDataRes {
+  string task_id = 1;
+  string detail = 2;
+  string resource_status = 3;
+}
+message CancelPlanRequest {
+  repeated CancelPlanData data = 1;
+}
+message CancelPlanResponse {
+  int32 code = 1;
+  string msg = 2;
+  repeated CancelPlanDataRes data = 3;
+}
+
 service PPSSService {
   //获取站点列表
   rpc GetStationsOuter(GetStationsOuterRequest) returns (GetStationsOuterResponse) {
@@ -310,6 +331,13 @@ service PPSSService {
   rpc UpdateArrangedARCApplyStatus(UpdateArrangedARCApplyStatusRequest) returns (UpdateArrangedARCApplyStatusResponse) {
     option (google.api.http) = {
       post: "/ppss/updatearrangedarcapplystatus"
+      body: "*"
+    };
+  }
+  // 取消计划
+  rpc CancelPlan(CancelPlanRequest) returns (CancelPlanResponse) {
+    option (google.api.http) = {
+      post: "/task/cancelPlan"
       body: "*"
     };
   }

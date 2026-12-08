@@ -80,7 +80,7 @@ message FillCMDTaskResp {
 
 message CreateCMDTaskReq {
   repeated string mark_list = 1; // 指令代号列表
-  string prev_task_id = 2; // 前置任务ID
+  // string prev_task_id = 2; // 前置任务ID
   cmd.types.CMDTask.TaskType task_type = 3; // 任务类型
   string remark = 4;
 }
