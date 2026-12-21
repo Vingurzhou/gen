@@ -19,7 +19,8 @@ enum TMSStatus {
   TMS_STATUS_SENT = 3; //指令已发送/指令已上注/全部指令已发送叫已执行 3
   TMS_STATUS_SAT_DELETED = 4; //星上指令删除 4
   TMS_STATUS_SAT_ERASED = 5; //星上指令擦除 5
-  TMS_STATUS_SAT_PLANNING = 6; //指令未装填/规划中/计算中 6
+  TMS_STATUS_PLANNING = 6; //指令未装填/规划中/计算中 6
+  TMS_STATUS_PLANNED = 7; //指令未装填/规划完成 7
 }
 enum TMSType {
   TMS_TYPE_UNSPECIFIED = 0;
@@ -297,6 +298,8 @@ message CollisionRiskAlarmPlan {
   double min_distance = 7;
   string issued_at = 8; //下发时间
   string sent_at = 9; //发送时间
+  string tms_status_name = 10;
+  string risk_id = 11;
 }
 message CalCollisionRiskAlarmPlanRequest {
   string sat_name = 1;
@@ -314,7 +317,8 @@ message AddCollisionRiskAlarmPlanResponse {
   string message = 2;
 }
 message IssueCollisionRiskAlarmPlanRequest {
-  string fds_task_id = 1;
+  // string fds_task_id = 1;
+  string fds_task_risk_id = 1;
 }
 message IssueCollisionRiskAlarmPlanResponse {
   int32 code = 1;
@@ -345,6 +349,7 @@ message OrbitMaintenancePlan {
   string sat_name = 9;
   string issued_at = 10; //下发时间
   string sent_at = 11; //发送时间
+  string tms_status_name = 12;
 }
 message CalOrbitMaintenancePlanRequest {
   string sat_name = 1;

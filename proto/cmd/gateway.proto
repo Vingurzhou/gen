@@ -295,6 +295,18 @@ message ModifyCMDTaskTypeRequest {
 }
 message ModifyCMDTaskTypeResponse {}
 
+message MoveCMDTaskRequest {
+  string task_id = 1; // 要移动的任务
+  string target_task_id = 2; // 作为位置参照的任务
+  Position position = 3;
+  enum Position {
+    POSITION_UNSPECIFIED = 0;
+    POSITION_BEFORE = 1;
+    POSITION_AFTER = 2;
+  }
+}
+message MoveCMDTaskResponse {}
+
 //
 service GatewayService {
   // 获取指令列表
@@ -511,6 +523,13 @@ service GatewayService {
   rpc ModifyCMDTaskType(ModifyCMDTaskTypeRequest) returns (ModifyCMDTaskTypeResponse) {
     option (google.api.http) = {
       post: "/v1/cmd/modifycmdtasktype"
+      body: "*"
+    };
+  }
+  // 移动指令任务
+  rpc MoveCMDTask(MoveCMDTaskRequest) returns (MoveCMDTaskResponse) {
+    option (google.api.http) = {
+      post: "/v1/cmd/movecmdtask"
       body: "*"
     };
   }

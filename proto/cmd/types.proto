@@ -67,13 +67,6 @@ message CMDTask {
   string rank = 11;
   repeated CMDTask cmd_task_list = 12;
   string remark = 13;
-  string msg_from = 14;
-  enum MsgFrom {
-    MSG_FROM_UNSPECIFIED = 0;
-    MSG_FROM_FILLCMDTASK = 1;
-    MSG_FROM_DELETECMDTASKLIST = 2;
-    MSG_FROM_SENDCMDTASKLIST = 3;
-  }
   string sat_name = 15;
 }
 
@@ -91,6 +84,7 @@ message CMDRecord {
   string gsioSent = 6;
   string id = 7;
   string reason = 8;
+  string remark = 9;
 }
 
 message CMDConf {
@@ -98,7 +92,8 @@ message CMDConf {
   bool encrypted = 3; // 是否加密
   bool scrambled = 4; // 是否加扰
   Destination destination = 5;
-  int32 interval = 6; // 间隔
+  // int32 interval = 6; // 间隔
+  string encrypt_detail = 6; // 密钥号
 }
 
 message Satellite {
@@ -117,10 +112,10 @@ message Satellite {
     FILL_TYPE_CYDM = 1; // JGCY-遥控协议V1.0
     FILL_TYPE_MSC = 2; // MSC遥控帧格式1.1
     FILL_TYPE_ETRESS = 3; // ETRSS-2-CK-BG-02 埃塞俄比亚ETRSS-2卫星遥控数据格式约定（国外s）
-    FILL_TYPE_ZHTW = 4; // TN1-03-CK-BG-02 智慧天网一号03星遥控数据格式约定
-    FILL_TYPE_HY = 5; // 智能遥感计算卫星二号三号测控星地接口协议(国外x)弃用
-    FILL_TYPE_ETRESSX = 6; // 埃塞ETRSS-2星X频段测控星地接口协议(国外x)弃用
-    FILL_TYPE_GY = 7; // GY2-03-CK-BG-01 光音二号03星测控星地接口协议(国内x)弃用
+    FILL_TYPE_ZHTW = 4; // TN1-03-CK-BG-02 智慧天网一号03星遥控数据格式约定 弃用
+    FILL_TYPE_HY = 5; // 智能遥感计算卫星二号三号测控星地接口协议(国外x) 弃用
+    FILL_TYPE_ETRESSX = 6; // 埃塞ETRSS-2星X频段测控星地接口协议(国外x) 弃用
+    FILL_TYPE_GY = 7; // GY2-03-CK-BG-01 光音二号03星测控星地接口协议(国内x) 弃用
     FILL_TYPE_QZ = 8; // 轻舟一号货运飞船遥测遥控格式约定
     FILL_TYPE_CCSDS_X = 9; // x
     FILL_TYPE_CCSDS = 10; // s
@@ -136,6 +131,7 @@ message Satellite {
     SEND_TYPE_AMS = 6; // ams
   }
   Language language = 17;
+  string language_name = 18;
 }
 
 message Destination {
@@ -161,7 +157,15 @@ enum Stream {
 enum StreamKey {
   STREAM_KEY_UNSPECIFIED = 0;
   STREAM_KEY_CMDTASK = 1;
+  STREAM_KEY_MSGFROM = 2;
 }
+enum StreamKeyMsgFromValue {
+  STREAM_KEY_MSG_FROM_VALUE_UNSPECIFIED = 0;
+  STREAM_KEY_MSG_FROM_VALUE_FILLCMDTASK = 1;
+  STREAM_KEY_MSG_FROM_VALUE_DELETECMDTASKLIST = 2;
+  STREAM_KEY_MSG_FROM_VALUE_SENDCMDTASKLIST = 3;
+}
+
 enum StreamGroup {
   STREAM_GROUP_UNSPECIFIED = 0;
   STREAM_GROUP_TMS = 1;

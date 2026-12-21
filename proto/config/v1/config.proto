@@ -2,13 +2,14 @@ syntax = "proto3";
 
 package config.v1;
 
-option go_package = "backend/proto/gen/go/pb;pb";
+option go_package = "backend/proto/gen/go/config/v1;configPb";
 
 message Config {
   message Service {
     string host = 1;
     uint32 port = 2;
     string data_source = 3;
+    bool debug = 4;
   }
 
   message Redisoptions {

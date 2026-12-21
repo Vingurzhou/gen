@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package global.v1;
+
+option go_package = "backend/proto/gen/go/global/v1;globalPb";
+
+enum Error {
+  ERROR_UNSPECIFIED = 0;
+  ERROR_ROWSAFFECTED = 1;
+  ERROR_ACK = 2;
+}
+
+enum Info {
+  INFO_UNSPECIFIED = 0;
+  INFO_ROWSAFFECTED = 1;
+  INFO_ACK = 2;
+}
