@@ -74,10 +74,13 @@ message CMDRecord {
   CMDTask cmdTask = 1; // 指令任务
   Status status = 2; // 状态
   enum Status {
-    Succeed = 0; // 发送成功
-    Failed = 1; // 发送失败
-    CheckTeleMetryFailed = 2; // 遥测比对失败
-    TimeOut = 3; // 发送超时
+    STATUS_UNSPECIFIED = 0; // 发送成功
+    STATUS_SUCCEED = 1; // 发送成功
+    STATUS_GSIO_FAILED = 2; // gsio失败
+    STATUS_CMD_FAILED = 3; // gsio失败
+    STATUS_CHECK_TELEMETRY_FAILED = 4; // 遥测比对失败
+    STATUS_TIMEOUT = 5; // 发送超时
+    STATUS_BLIND = 6; // 盲发
   }
   string sentAt = 4; // 发送时间
   CMDConf cmdConf = 5;
@@ -85,21 +88,30 @@ message CMDRecord {
   string id = 7;
   string reason = 8;
   string remark = 9;
+  string encrypt_detail = 10;
+  string user_name = 11;
 }
 
 message CMDConf {
   Satellite satellite = 1;
-  bool encrypted = 3; // 是否加密
+  // bool encrypted = 3; // 是否加密
   bool scrambled = 4; // 是否加扰
   Destination destination = 5;
   // int32 interval = 6; // 间隔
-  string encrypt_detail = 6; // 密钥号
+  enum EncryptType {
+    ENCRYPT_TYPE_UNSPECIFIED = 0;
+    ENCRYPT_TYPE_DEFAULT = 1;
+    ENCRYPT_TYPE_MANNUAL = 2;
+    ENCRYPT_TYPE_PLAINTEXT = 3;
+  }
+  EncryptType encrypt_type = 6;
+  bool blind = 7;
 }
 
 message Satellite {
   string name = 1;
   google.protobuf.Timestamp epochTime = 2;
-  string spacecraftValue = 3;
+  // string spacecraftValue = 3;
   bool checkMetry = 8; // 是否大环比对
   string excel = 10;
   FillType fillType = 12; // 装填类型
@@ -132,6 +144,7 @@ message Satellite {
   }
   Language language = 17;
   string language_name = 18;
+  string encrypt_detail = 19; // 密钥号
 }
 
 message Destination {

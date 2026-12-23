@@ -188,6 +188,7 @@ message SetCMDConfResp {}
 message SendCMDTakListReq {
   repeated string taskIDList = 1; // 任务ID列表
   cmd.types.CMDConf cmdConf = 2; // 遥控配置
+  string user_name = 3;
 }
 
 message SendCMDTakListResp {}
@@ -250,7 +251,16 @@ message GetTeleMetryCMDCountResponse {
 }
 
 message GetTeleMetryDataRequest {}
-message GetTeleMetryDataResponse {}
+message GetTeleMetryDataResponse {
+  message ELE {
+    string label = 1;
+    string key = 2;
+    string value = 3;
+  }
+  repeated ELE data = 1;
+  int32 code = 2;
+  string message = 3;
+}
 
 message ExportRepeatParamListExcelRequest {
   string task_id = 1; // 任务ID
@@ -306,6 +316,14 @@ message MoveCMDTaskRequest {
   }
 }
 message MoveCMDTaskResponse {}
+
+message SetEncryptDetailRequest {
+  string encrypt_detail = 1;
+}
+message SetEncryptDetailResponse {
+  int32 code = 1;
+  string message = 2;
+}
 
 //
 service GatewayService {
@@ -530,6 +548,13 @@ service GatewayService {
   rpc MoveCMDTask(MoveCMDTaskRequest) returns (MoveCMDTaskResponse) {
     option (google.api.http) = {
       post: "/v1/cmd/movecmdtask"
+      body: "*"
+    };
+  }
+  // 设置密钥号
+  rpc SetEncryptDetail(SetEncryptDetailRequest) returns (SetEncryptDetailResponse) {
+    option (google.api.http) = {
+      post: "/v1/cmd/setencryptdetail"
       body: "*"
     };
   }
