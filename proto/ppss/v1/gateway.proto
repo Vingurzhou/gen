@@ -29,7 +29,7 @@ message GetStationsOuterResponse {
   repeated StationsOuterData data = 3;
 }
 message GetAvailablePassesRequest {
-  string satellite_id = 1;
+  repeated string sat_name_list = 1;
   string cplan_id = 2;
   repeated int32 apply_status_list = 3;
   string start_time = 4;
@@ -47,7 +47,6 @@ message GetAvailablePassesRequest {
 message GetAvailablePassesResponse {
   int32 code = 1;
   string msg = 2;
-  string satellite_id = 3;
   repeated GetAvailablePasssesData available_passes = 4;
   int32 count = 5;
 }
@@ -80,9 +79,10 @@ message GetAvailablePasssesData {
   string safe_end_time = 25;
   double station_longitude = 26;
   double station_latitude = 27;
+  string station_name = 28;
 }
 message GetAvailablePassesNewRequest {
-  string satellite_id = 1;
+  repeated string sat_name_list = 1;
   string start_time = 2;
   string end_time = 3;
   string uplink_mode = 4;
@@ -166,6 +166,8 @@ message EditPassRequest {
   bool force = 8;
   string safe_start_time = 9;
   string safe_end_time = 10;
+  string user_name = 11;
+  string sat_name = 12;
 }
 
 message EditPassResponse {
@@ -175,6 +177,8 @@ message EditPassResponse {
 
 message ApplyPassesRequest {
   repeated ApplyPassesData data = 1;
+  string user_name = 2;
+  string sat_name = 3;
 }
 
 message ApplyPassesResponse {
@@ -254,6 +258,8 @@ message CancelPlanDataRes {
 }
 message CancelPlanRequest {
   repeated CancelPlanData data = 1;
+  string user_name = 2;
+  string sat_name = 3;
 }
 message CancelPlanResponse {
   int32 code = 1;

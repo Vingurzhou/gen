@@ -10,6 +10,7 @@ message Config {
     uint32 port = 2;
     string data_source = 3;
     bool debug = 4;
+    string name = 5;
   }
 
   message Redisoptions {
@@ -29,4 +30,5 @@ message Config {
   Service datamngr = 10;
   Service fds = 11;
   Service ams = 12;
+  Service lms = 13;
 }
